@@ -8,41 +8,55 @@
     <link rel="alternate" hreflang="en" href="./en/index.html">
     <style>
         :root {
-            --ok-color: #1b7f3a;
+            --ok-color: #176b3a;
             --ok-bg: #e6f4ea;
-            --ng-color: #b3261e;
+            --ng-color: #a3261e;
             --ng-bg: #fce8e6;
-            --border-color: #d0d7de;
-            --header-bg: #f6f8fa;
+            --border-color: #ccd9e7;
+            --header-bg: #eaf2fb;
+            --link-color: #0756a3;
         }
+        html { background: #f5f8fc; }
         body {
             font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
             line-height: 1.6;
-            color: #1f2328;
+            color: #1f2937;
             max-width: 1200px;
             margin: 0 auto;
             padding: 1.5em;
         }
-        h1 { border-bottom: 2px solid var(--border-color); padding-bottom: 0.3em; }
+        a { color: var(--link-color); }
+        a:focus-visible { outline: 3px solid var(--link-color); outline-offset: 3px; }
+        h1 { border-bottom: 2px solid #8bb6dc; padding-bottom: 0.3em; }
         h2 {
             margin-top: 2em;
             padding: 0.3em 0.6em;
             background: var(--header-bg);
-            border-left: 4px solid #57606a;
+            border-left: 4px solid var(--link-color);
         }
         nav.toc {
-            background: var(--header-bg);
+            background: #fff;
             border: 1px solid var(--border-color);
+            border-top: 4px solid var(--link-color);
             border-radius: 6px;
             padding: 0.8em 1.2em;
             margin: 1.2em 0;
         }
+        nav.toc strong { color: #1f2937; }
         nav.toc ul { columns: 2; margin: 0.3em 0 0; padding-left: 1.2em; }
+        .notes {
+            background: var(--header-bg);
+            border-left: 4px solid #8bb6dc;
+            padding: 0.1em 1em;
+            margin: 1.2em 0;
+        }
+        .scroll-hint { display: none; }
         table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 1.2em;
             font-size: 0.95em;
+            background: #fff;
         }
         th, td {
             border: 1px solid var(--border-color);
@@ -51,7 +65,8 @@
             vertical-align: top;
         }
         th { background: var(--header-bg); }
-        .domain { font-family: monospace; font-size: 0.85em; color: #57606a; }
+        tbody tr:nth-child(even) { background: #f5f8fc; }
+        .domain { font-family: monospace; font-size: 0.9em; color: #475569; overflow-wrap: anywhere; }
         .badge {
             display: inline-block;
             padding: 0.15em 0.6em;
@@ -62,13 +77,12 @@
         }
         .badge.ok { color: var(--ok-color); background: var(--ok-bg); }
         .badge.ng { color: var(--ng-color); background: var(--ng-bg); }
-        footer { margin-top: 2em; padding-top: 0.8em; border-top: 1px solid var(--border-color); color: #57606a; font-size: 0.9em; }
+        footer { margin-top: 2em; padding-top: 0.8em; border-top: 1px solid var(--border-color); color: #475569; font-size: 0.9em; }
         @media (max-width: 640px) {
             body { padding: 1em; }
             nav.toc ul { columns: 1; }
-            table { display: block; max-width: 100%; overflow-x: auto; font-size: 0.8em; }
-            th, td { padding: 0.35em; }
-            .domain { overflow-wrap: anywhere; }
+            .scroll-hint { display: block; }
+            table { display: block; max-width: 100%; overflow-x: auto; }
         }
     </style>
 </head>
@@ -82,10 +96,25 @@
         各表の「信頼の連鎖の確認 (+不在証明の検証)」列はゾーンの頂点となるドメイン名（ゾーン頂点にAレコードが存在しない場合はNODATA不在証明も検証）、「www名に対する総合検証」列は先頭に "www." を付けたドメイン名を対象としています。Aレコードの署名破損を確認するドメインは、別表にまとめています。
     </p>
     <p>NSEC/NSEC3による否定応答の仕組みは、<a href="./dnssec-negative-answers.html">DNSSECの否定応答を理解する</a>をご覧ください。</p>
-    <p>
-        ※ 表中の「期待される総合判定」は、検証ツール等で検証した場合の最終的な判定結果を示しています。<br>
-        ※ 各アルゴリズム見出し（RSASHA256、ED25519等）は子ゾーンのDNSKEYやAレコード等の署名アルゴリズムを指しています。親ゾーン（.jp）のDS RRset署名（RRSIG）アルゴリズムを指すものではありません。
-    </p>
+
+    <nav class="toc" aria-label="目次">
+        <strong>目次</strong>
+        <ul>
+            <li><a href="#rsasha256">RSASHA256</a></li>
+            <li><a href="#ecdsap256sha256">ECDSAP256SHA256</a></li>
+            <li><a href="#ed25519">ED25519</a></li>
+            <li><a href="#ed448">ED448</a></li>
+            <li><a href="#mldsa44">ML-DSA-44</a></li>
+            <li><a href="#a-record">Aレコード署名検証</a></li>
+            <li><a href="#nsec">NSEC</a></li>
+            <li><a href="#nsec3">NSEC3</a></li>
+        </ul>
+    </nav>
+    <p class="scroll-hint">表は横にスクロールしてすべての列を確認できます。</p>
+    <div class="notes">
+        <p>※ 表中の「期待される総合判定」は、検証ツール等で検証した場合の最終的な判定結果を示しています。</p>
+        <p>※ 各アルゴリズム見出し（RSASHA256、ED25519等）は子ゾーンのDNSKEYやAレコード等の署名アルゴリズムを指しています。親ゾーン（.jp）のDS RRset署名（RRSIG）アルゴリズムを指すものではありません。</p>
+    </div>
     <p>ドメイン名に含まれる主なラベルと検証内容は次のとおりです。</p>
     <table>
         <thead>
@@ -126,20 +155,6 @@
             </tr>
         </tbody>
     </table>
-
-    <nav class="toc" aria-label="目次">
-        目次
-        <ul>
-            <li><a href="#rsasha256">RSASHA256</a></li>
-            <li><a href="#ecdsap256sha256">ECDSAP256SHA256</a></li>
-            <li><a href="#ed25519">ED25519</a></li>
-            <li><a href="#ed448">ED448</a></li>
-            <li><a href="#mldsa44">ML-DSA-44</a></li>
-            <li><a href="#a-record">Aレコード署名検証</a></li>
-            <li><a href="#nsec">NSEC</a></li>
-            <li><a href="#nsec3">NSEC3</a></li>
-        </ul>
-    </nav>
 
     <h2 id="rsasha256">RSASHA256</h2>
     <table>
