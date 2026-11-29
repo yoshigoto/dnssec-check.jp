@@ -150,10 +150,10 @@ class DomainNamingTest(unittest.TestCase):
         nsec_tables = [table for table in self.tables if table["heading"] in ("NSEC", "NSEC3")]
         self.assertEqual(len(nsec_tables), 2)
         expected_domains = (
-            "missing.cover.mismatch.nsec.rsasha256.dnssec-check.jp",
-            "target.type.mismatch.nsec.rsasha256.dnssec-check.jp",
             "target.type.mx.mismatch.nsec.rsasha256.dnssec-check.jp",
             "target.type.txt.mismatch.nsec.rsasha256.dnssec-check.jp",
+            "missing.cover.mismatch.nsec.rsasha256.dnssec-check.jp",
+            "target.type.mismatch.nsec.rsasha256.dnssec-check.jp",
             "target.type.mx.mismatch.nsec3.rsasha256.dnssec-check.jp",
             "target.type.txt.mismatch.nsec3.rsasha256.dnssec-check.jp",
             "missing.cover.mismatch.nsec3.iter0.nosalt.rsasha256.dnssec-check.jp",

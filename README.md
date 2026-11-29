@@ -5,6 +5,8 @@ DNSSECの検証結果を確認するための静的なWebサイトです。
 - 日本語版: <https://www.dnssec-check.jp/>
 - 英語版: <https://www.dnssec-check.jp/en/>
 
+掲載内容は日本語版を正とし、英語版はその翻訳として更新します。
+
 ## 掲載内容
 
 [index.html](index.html) には、DNSSECの検証用ドメインと、検証ツールへのリンクを掲載しています。各リンクから対象ドメインを検証できます。

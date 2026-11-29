@@ -431,16 +431,6 @@
         <tbody>
             <tr>
                 <td><span class="badge ng">Failure</span></td>
-                <td>Invalid NXDOMAIN proof coverage (the covering NSEC's Next Domain Name is changed to the nonexistent name; the endpoint is excluded, so coverage fails)</td>
-                <td><a href="https://www.on-link.jp/dnssec-validator/?domain=missing.cover.mismatch.nsec.rsasha256.dnssec-check.jp" target="_blank" rel="noopener">Open validator</a><br><span class="domain">missing.cover.mismatch.nsec.rsasha256.dnssec-check.jp</span></td>
-            </tr>
-            <tr>
-                <td><span class="badge ng">Failure</span></td>
-                <td>Inconsistent NODATA proof (For a name with only an AAAA record, an A query returns NODATA, but the NSEC type bitmap incorrectly includes A)</td>
-                <td><a href="https://www.on-link.jp/dnssec-validator/?domain=target.type.mismatch.nsec.rsasha256.dnssec-check.jp" target="_blank" rel="noopener">Open validator</a><br><span class="domain">target.type.mismatch.nsec.rsasha256.dnssec-check.jp</span></td>
-            </tr>
-            <tr>
-                <td><span class="badge ng">Failure</span></td>
                 <td>Inconsistent NODATA proof (For a name with only an AAAA record, an MX query returns NODATA, but the NSEC type bitmap incorrectly includes MX)</td>
                 <td><a href="https://www.on-link.jp/dnssec-validator/?domain=target.type.mx.mismatch.nsec.rsasha256.dnssec-check.jp&recordType=MX" target="_blank" rel="noopener">Open validator</a><br><span class="domain">target.type.mx.mismatch.nsec.rsasha256.dnssec-check.jp</span></td>
             </tr>
@@ -448,6 +438,16 @@
                 <td><span class="badge ng">Failure</span></td>
                 <td>Inconsistent NODATA proof (For a name with only an AAAA record, a TXT query returns NODATA, but the NSEC type bitmap incorrectly includes TXT)</td>
                 <td><a href="https://www.on-link.jp/dnssec-validator/?domain=target.type.txt.mismatch.nsec.rsasha256.dnssec-check.jp&recordType=TXT" target="_blank" rel="noopener">Open validator</a><br><span class="domain">target.type.txt.mismatch.nsec.rsasha256.dnssec-check.jp</span></td>
+            </tr>
+            <tr>
+                <td><span class="badge ng">Failure</span></td>
+                <td>Invalid NXDOMAIN proof coverage (the covering NSEC's Next Domain Name is changed to the nonexistent name; the endpoint is excluded, so coverage fails)</td>
+                <td><a href="https://www.on-link.jp/dnssec-validator/?domain=missing.cover.mismatch.nsec.rsasha256.dnssec-check.jp" target="_blank" rel="noopener">Open validator</a><br><span class="domain">missing.cover.mismatch.nsec.rsasha256.dnssec-check.jp</span></td>
+            </tr>
+            <tr>
+                <td><span class="badge ng">Failure</span></td>
+                <td>Inconsistent NODATA proof (For a name with only an AAAA record, an A query returns NODATA, but the NSEC type bitmap incorrectly includes A)</td>
+                <td><a href="https://www.on-link.jp/dnssec-validator/?domain=target.type.mismatch.nsec.rsasha256.dnssec-check.jp" target="_blank" rel="noopener">Open validator</a><br><span class="domain">target.type.mismatch.nsec.rsasha256.dnssec-check.jp</span></td>
             </tr>
         </tbody>
     </table>
