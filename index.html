@@ -6,47 +6,31 @@
     <title>DNSSEC信頼の連鎖確認ページ</title>
     <link rel="alternate" hreflang="ja" href="./index.html">
     <link rel="alternate" hreflang="en" href="./en/index.html">
+    <link rel="stylesheet" href="./colors.css">
     <style>
-        :root {
-            --ok-color: #176b3a;
-            --ok-bg: #e6f4ea;
-            --ng-color: #a3261e;
-            --ng-bg: #fce8e6;
-            --border-color: #ccd9e7;
-            --header-bg: #eaf2fb;
-            --link-color: #0756a3;
-        }
-        html { background: #f5f8fc; }
         body {
             font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
             line-height: 1.6;
-            color: #1f2937;
             max-width: 1200px;
             margin: 0 auto;
             padding: 1.5em;
         }
-        a { color: var(--link-color); }
-        a:focus-visible { outline: 3px solid var(--link-color); outline-offset: 3px; }
-        h1 { border-bottom: 2px solid #8bb6dc; padding-bottom: 0.3em; }
+        h1 { border-bottom: 2px solid var(--accent-border-color); padding-bottom: 0.3em; }
         h2 {
             margin-top: 2em;
             padding: 0.3em 0.6em;
-            background: var(--header-bg);
             border-left: 4px solid var(--link-color);
         }
         nav.toc {
-            background: #fff;
             border: 1px solid var(--border-color);
             border-top: 4px solid var(--link-color);
             border-radius: 6px;
             padding: 0.8em 1.2em;
             margin: 1.2em 0;
         }
-        nav.toc strong { color: #1f2937; }
         nav.toc ul { columns: 2; margin: 0.3em 0 0; padding-left: 1.2em; }
         .notes {
-            background: var(--header-bg);
-            border-left: 4px solid #8bb6dc;
+            border-left: 4px solid var(--accent-border-color);
             padding: 0.1em 1em;
             margin: 1.2em 0;
         }
@@ -56,7 +40,6 @@
             border-collapse: collapse;
             margin-bottom: 1.2em;
             font-size: 0.95em;
-            background: #fff;
         }
         th, td {
             border: 1px solid var(--border-color);
@@ -64,9 +47,7 @@
             text-align: left;
             vertical-align: top;
         }
-        th { background: var(--header-bg); }
-        tbody tr:nth-child(even) { background: #f5f8fc; }
-        .domain { font-family: monospace; font-size: 0.9em; color: #475569; overflow-wrap: anywhere; }
+        .domain { font-family: monospace; font-size: 0.9em; overflow-wrap: anywhere; }
         .badge {
             display: inline-block;
             padding: 0.15em 0.6em;
@@ -75,9 +56,7 @@
             font-weight: bold;
             white-space: nowrap;
         }
-        .badge.ok { color: var(--ok-color); background: var(--ok-bg); }
-        .badge.ng { color: var(--ng-color); background: var(--ng-bg); }
-        footer { margin-top: 2em; padding-top: 0.8em; border-top: 1px solid var(--border-color); color: #475569; font-size: 0.9em; }
+        footer { margin-top: 2em; padding-top: 0.8em; border-top: 1px solid var(--border-color); font-size: 0.9em; }
         @media (max-width: 640px) {
             body { padding: 1em; }
             nav.toc ul { columns: 1; }

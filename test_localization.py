@@ -115,6 +115,21 @@ class LocalizationTest(unittest.TestCase):
                     self.assertEqual(len(current), 1)
                     self.assertEqual(current[0]["lang"], language)
 
+    def test_pages_load_shared_colors_stylesheet(self):
+        for directory in (ROOT, ROOT / "en"):
+            for name in PAGE_NAMES:
+                path = directory / name
+                page = PageParser(path)
+                stylesheets = [
+                    attrs.get("href") for tag, attrs in page.elements
+                    if tag == "link" and attrs.get("rel") == "stylesheet"
+                ]
+                with self.subTest(path=path):
+                    self.assertIn(
+                        (ROOT / "colors.css").resolve(),
+                        [(path.parent / href).resolve() for href in stylesheets if href],
+                    )
+
     def test_local_links_and_anchors_resolve(self):
         for directory in (ROOT, ROOT / "en"):
             for name in PAGE_NAMES:

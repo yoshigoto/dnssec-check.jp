@@ -1,0 +1,18 @@
+:root {
+    --border-color: #ccd9e7;
+    --header-bg: #eaf2fb;
+    --link-color: #0756a3;
+    --accent-border-color: #8bb6dc;
+}
+
+html { background: #f5f8fc; }
+body { color: #1f2937; }
+a { color: var(--link-color); }
+a:focus-visible { outline: 3px solid var(--link-color); outline-offset: 3px; }
+h2, th, pre, .notes { background: var(--header-bg); }
+nav.toc, table { background: #fff; }
+tbody tr:nth-child(even) { background: #f5f8fc; }
+.domain, footer { color: #475569; }
+.badge.ok { color: #176b3a; background: #e6f4ea; }
+.badge.ng { color: #a3261e; background: #fce8e6; }
+.note { background: #fff8c5; }

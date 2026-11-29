@@ -68,5 +68,6 @@ python3 -m unittest -v
 - [en/index.html](en/index.html): 英語版の検証用リンク一覧
 - [dnssec-negative-answers.html](dnssec-negative-answers.html): 日本語版のNSEC/NSEC3解説
 - [en/dnssec-negative-answers.html](en/dnssec-negative-answers.html): 英語版のNSEC/NSEC3解説
+- [colors.css](colors.css): 各ページで共有する配色
 - [test_domains.py](test_domains.py): 検証用ドメイン名とリンクの整合性テスト
 - [test_localization.py](test_localization.py): 言語設定、ページ構造、翻訳間の整合性テスト
