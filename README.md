@@ -18,7 +18,7 @@ DNSSECの検証結果を確認するための静的なWebサイトです。
 - ED25519
 - ED448
 - ML-DSA-44（ドメイン名の識別子: `mldsa44`）
-- MTLMLDSA44（ドメイン名の識別子: `mtlmldsa44`）
+- MTL-ML-DSA-44（ドメイン名の識別子: `mtlmldsa44`）
 
 失敗例には、親ゾーンのDSと子ゾーンのDNSKEYの不一致、DSまたはDNSKEY RRsetの署名破損、DNSKEY RRset署名の期限切れがあります。A RRset署名の破損例は、委任の検証とは別の表にまとめています。
 

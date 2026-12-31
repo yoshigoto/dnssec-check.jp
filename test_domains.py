@@ -12,7 +12,7 @@ ALGORITHMS = {
     "ed25519": "ED25519",
     "ed448": "ED448",
     "mldsa44": "ML-DSA-44",
-    "mtlmldsa44": "MTLMLDSA44",
+    "mtlmldsa44": "MTL-ML-DSA-44",
 }
 EXPECTED_PATTERNS = (
     "success",
