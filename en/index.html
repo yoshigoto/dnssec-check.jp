@@ -94,6 +94,7 @@
     <div class="notes">
         <p>Note: "Expected overall result" indicates the final result expected from the validator or a similar tool.</p>
         <p>Note: Algorithm headings (RSASHA256, ED25519, etc.) refer to the signature algorithm used for the child zone's DNSKEY, A records, and other records, not the RRSIG algorithm used for the DS RRset in the parent zone (.jp).</p>
+        <p>Note: ML-DSA-44 and MTL-ML-DSA-44 are experimental test cases. In the <a href="https://www.iana.org/assignments/dns-sec-alg-numbers/">IANA DNSSEC algorithm registry</a>, all signing, validation, and implementation recommendations for ML-DSA-44 (algorithm 18) are MAY, and its reference is an Internet-Draft, not an RFC. MTL-ML-DSA-44 is also an experimental scheme described in an Internet-Draft (<a href="https://datatracker.ietf.org/doc/draft-kaizer-dnsop-ml-dsa-mtl-dnssec/">MTL-ML-DSA DNSSEC draft</a>). A successful result on this page does not guarantee general interoperability or suitability for production. Consult <a href="https://www.rfc-editor.org/rfc/rfc9904">RFC 9904</a> and the current IANA registry for algorithm recommendations.</p>
     </div>
     <p>The main labels in the domain names identify the following test cases.</p>
     <table>
@@ -131,7 +132,7 @@
             </tr>
             <tr>
                 <td><code>iter0</code> / <code>iter1</code><br><code>nosalt</code> / <code>saltA1B2</code></td>
-                <td>The iteration count and salt used to compute NSEC3 hashes.</td>
+                <td>The iteration count and salt used to compute NSEC3 hashes. These are test values, not operational recommendations. If NSEC3 is used, <a href="https://www.rfc-editor.org/rfc/rfc9276">RFC 9276</a> requires an iteration count of 0 and advises operators not to use an omitted salt (<code>-</code>).</td>
             </tr>
         </tbody>
     </table>
