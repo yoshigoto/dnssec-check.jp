@@ -94,6 +94,7 @@
     <div class="notes">
         <p>※ 表中の「期待される総合判定」は、検証ツール等で検証した場合の最終的な判定結果を示しています。</p>
         <p>※ 各アルゴリズム見出し（RSASHA256、ED25519等）は子ゾーンのDNSKEYやAレコード等の署名アルゴリズムを指しています。親ゾーン（.jp）のDS RRset署名（RRSIG）アルゴリズムを指すものではありません。</p>
+        <p>※ ML-DSA-44 と MTL-ML-DSA-44 は実験的な検証ケースです。<a href="https://www.iana.org/assignments/dns-sec-alg-numbers/">IANAのアルゴリズム登録簿</a>では、ML-DSA-44（アルゴリズム18）の署名・検証・実装の推奨値はいずれも MAY で、参照先はRFCではなくInternet-Draftです。MTL-ML-DSA-44もInternet-Draftに基づく試験的方式です（<a href="https://datatracker.ietf.org/doc/draft-kaizer-dnsop-ml-dsa-mtl-dnssec/">MTL-ML-DSA DNSSEC draft</a>）。このページで検証が成功しても、一般的な相互運用性や本番利用を保証するものではありません。アルゴリズムの推奨値は<a href="https://www.rfc-editor.org/rfc/rfc9904">RFC 9904</a>に従い、最新のIANA登録簿を確認してください。</p>
     </div>
     <p>ドメイン名に含まれる主なラベルと検証内容は次のとおりです。</p>
     <table>
@@ -131,7 +132,7 @@
             </tr>
             <tr>
                 <td><code>iter0</code> / <code>iter1</code><br><code>nosalt</code> / <code>saltA1B2</code></td>
-                <td>NSEC3のハッシュ計算に使う反復回数とsalt設定です。</td>
+                <td>NSEC3のハッシュ計算に使う反復回数とsalt設定です。テストでは検証のために異なる値を使います。運用では、NSEC3を使う場合の反復回数は0が必須で、<a href="https://www.rfc-editor.org/rfc/rfc9276#section-3.1">RFC 9276, Section 3.1</a>はゼロ長salt（<code>-</code>）を推奨しています。</td>
             </tr>
         </tbody>
     </table>

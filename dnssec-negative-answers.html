@@ -177,7 +177,8 @@
     <p>ゾーンファイルでの形は次のとおりです（各パラメーターの詳細は省略）。</p>
     <pre>&lt;Base32hexハッシュ&gt;.example.  IN  NSEC3  1 0 0 - &lt;次のハッシュ&gt;  A RRSIG</pre>
     <p class="note">
-        NSEC3レコードには、Type Bit Maps以外にハッシュアルゴリズム、フラグ、反復回数、saltもあります。ここでの例の <code>1 0 0 -</code> は、それぞれSHA-1、フラグなし、反復回数0、saltなしを表す簡略例です。
+        NSEC3レコードには、Type Bit Maps以外にハッシュアルゴリズム、フラグ、反復回数、saltもあります。ここでの例の <code>1 0 0 -</code> は、それぞれSHA-1、フラグなし、反復回数0、ゼロ長saltを表す簡略例です。
+        パラメーターの反復回数0とゼロ長saltは、<a href="https://www.rfc-editor.org/rfc/rfc9276#section-3.1">RFC 9276, Section 3.1</a>の推奨に沿っています（NSEC3を使う場合、反復回数0は必須です）。
     </p>
     <h3>Base32hexに変換してもハッシュ値の順序が保たれる理由</h3>
     <p>
@@ -259,6 +260,9 @@ NSEC3の証拠で行う:
         Opt-Outの範囲は、未署名委任のハッシュだけでなく、委任ではない名前のハッシュや実在しない名前のハッシュも含み得ます。そのため、Opt-Out付きの範囲だけでは、任意の名前が存在しないこと（NXDOMAIN）や、範囲内の名前が必ず未署名委任であることは証明できません。
         通常のNXDOMAIN証明で必要になるNext Closer Nameやワイルドカード名の不在証明と、DS不在の証明は異なるということです。
     </p>
+    <p class="note">
+        RFC 5155では、Closest Provable Encloserの証明でNext Closer Nameを覆うNSEC3レコードにOpt-Outフラグが立っている場合、応答にADビットを設定してはならないと定めています。この証明範囲にある名前の存在を暗号学的に確認できないためです。
+    </p>
     <p>
         このページで扱う <code>unsigned.optout.mismatch</code> の例では、存在するDSなし委任 <code>unsigned</code> を覆うOpt-Outフラグ付きNSEC3レコードの <strong>Next Hashed Owner Name</strong> を、その委任名 <code>unsigned</code> のハッシュに書き換えています。
         NSEC3レコードはOwner Nameのハッシュに対応する名前が存在することを示し、Next Hashed Owner Nameは鎖上で次にある名前のハッシュを示します。その間には、（Opt-Outで省略された委任を除き）鎖に登録されたハッシュがありません。
@@ -273,11 +277,15 @@ NSEC3の証拠で行う:
         <li><a href="https://www.rfc-editor.org/rfc/rfc4034#section-6.1">RFC 4034, Section 6.1</a> — DNS名の正規順序の仕様です。</li>
         <li><a href="https://www.rfc-editor.org/rfc/rfc4034#section-4">RFC 4034, Section 4</a> — NSECレコードの仕様です。</li>
         <li><a href="https://www.rfc-editor.org/rfc/rfc4035#section-3.1.3.2">RFC 4035, Section 3.1.3.2</a> — NSECを使った否定応答の検証要件です。</li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc6840">RFC 6840</a> — DNSSEC基本仕様とNSEC3の明確化・実装上の注意点を示し、RFC 4033、4034、4035、5155を更新しています。</li>
         <li><a href="https://www.rfc-editor.org/rfc/rfc4648#section-7">RFC 4648, Section 7</a> — Base32hexの文字と5ビット値の対応を定義しています。</li>
         <li><a href="https://www.rfc-editor.org/rfc/rfc5155#section-5">RFC 5155, Section 5</a> — NSEC3レコードの形式とハッシュ値を定義しています。</li>
         <li><a href="https://www.rfc-editor.org/rfc/rfc5155#section-6">RFC 5155, Section 6</a> — NSEC3のOpt-Outフラグとその意味を定義しています。</li>
         <li><a href="https://www.rfc-editor.org/rfc/rfc5155#section-7.2.1">RFC 5155, Section 7.2.1</a> — NSEC3を使ったNXDOMAINの証明手順です。</li>
         <li><a href="https://www.rfc-editor.org/rfc/rfc5155#section-7.2.3">RFC 5155, Section 7.2.3</a> — NSEC3を使ったDS不在の証明手順です。</li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc9276">RFC 9276</a> — RFC 5155を更新し、NSEC3の反復回数とsaltの運用指針を示しています。</li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc9364">RFC 9364</a> — DNSSECの基本仕様と関連RFCを概説しています。</li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc9904">RFC 9904</a> — DNSSECアルゴリズムの実装要件と推奨値をIANA登録簿で更新する仕組みを定めています。</li>
         <li><a href="https://dnsviz.net/">DNSViz</a> — 実在ドメインのDNSSEC認証経路や設定状態を可視化するツールです。概念の入門記事というより、実例を調べる用途に向いています。</li>
         <li><a href="https://eng-blog.iij.ad.jp/archives/24512">IIJ Engineers Blog: DNSフルリゾルバの実装への DNSSEC の組み込み - NSEC/NSEC3 による否定応答の証明</a> — 日本語でNSEC/NSEC3の範囲やClosest Encloser・Next Closer Nameを解説しています。</li>
         <li><a href="https://kazu-yamamoto.hatenablog.jp/entry/2026/08/05/094422">哀しみの果てのNSEC3</a> — NSECとNSEC3の違いや、NSEC3による否定証明を説明しています。</li>
