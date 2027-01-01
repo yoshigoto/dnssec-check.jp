@@ -132,7 +132,7 @@
             </tr>
             <tr>
                 <td><code>iter0</code> / <code>iter1</code><br><code>nosalt</code> / <code>saltA1B2</code></td>
-                <td>NSEC3のハッシュ計算に使う反復回数とsalt設定です。これらは検証用のテスト値で、運用上の推奨値ではありません。NSEC3を使う場合、<a href="https://www.rfc-editor.org/rfc/rfc9276">RFC 9276</a>は反復回数0を必須とし、saltを省略する設定（<code>-</code>）は推奨していません。</td>
+                <td>NSEC3のハッシュ計算に使う反復回数とsalt設定です。テストでは検証のために異なる値を使います。運用では、NSEC3を使う場合の反復回数は0が必須で、<a href="https://www.rfc-editor.org/rfc/rfc9276#section-3.1">RFC 9276, Section 3.1</a>はゼロ長salt（<code>-</code>）を推奨しています。</td>
             </tr>
         </tbody>
     </table>

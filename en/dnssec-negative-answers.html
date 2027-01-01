@@ -179,8 +179,8 @@
     <pre>&lt;Base32hex-hash&gt;.example.  IN  NSEC3  1 0 0 - &lt;next-hash&gt;  A RRSIG</pre>
     <p class="note">
         In addition to Type Bit Maps, an NSEC3 record contains a hash algorithm, flags, an iteration count, and a salt.
-        In this simplified example, <code>1 0 0 -</code> means SHA-1, no flags, zero iterations, and no salt, respectively.
-        This illustrates the record format; it is not an operational recommendation. <a href="https://www.rfc-editor.org/rfc/rfc9276">RFC 9276</a> specifies an iteration count of 0 when using NSEC3 and advises operators not to use a zero-length salt (<code>-</code>).
+        In this simplified example, <code>1 0 0 -</code> means SHA-1, no flags, zero iterations, and a zero-length salt, respectively.
+        The zero-iteration and zero-length-salt parameters follow the recommendations in <a href="https://www.rfc-editor.org/rfc/rfc9276#section-3.1">RFC 9276, Section 3.1</a> (an iteration count of 0 is required when using NSEC3).
     </p>
     <h3>Why Base32hex encoding preserves hash ordering</h3>
     <p>

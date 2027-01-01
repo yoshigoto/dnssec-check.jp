@@ -132,7 +132,7 @@
             </tr>
             <tr>
                 <td><code>iter0</code> / <code>iter1</code><br><code>nosalt</code> / <code>saltA1B2</code></td>
-                <td>The iteration count and salt used to compute NSEC3 hashes. These are test values, not operational recommendations. If NSEC3 is used, <a href="https://www.rfc-editor.org/rfc/rfc9276">RFC 9276</a> requires an iteration count of 0 and advises operators not to use an omitted salt (<code>-</code>).</td>
+                <td>The iteration count and salt used to compute NSEC3 hashes. The test cases vary these values to exercise validation. In operation, an iteration count of 0 is required when using NSEC3, and <a href="https://www.rfc-editor.org/rfc/rfc9276#section-3.1">RFC 9276, Section 3.1</a> recommends a zero-length salt (<code>-</code>).</td>
             </tr>
         </tbody>
     </table>

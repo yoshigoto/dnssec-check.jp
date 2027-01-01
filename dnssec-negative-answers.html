@@ -177,8 +177,8 @@
     <p>ゾーンファイルでの形は次のとおりです（各パラメーターの詳細は省略）。</p>
     <pre>&lt;Base32hexハッシュ&gt;.example.  IN  NSEC3  1 0 0 - &lt;次のハッシュ&gt;  A RRSIG</pre>
     <p class="note">
-        NSEC3レコードには、Type Bit Maps以外にハッシュアルゴリズム、フラグ、反復回数、saltもあります。ここでの例の <code>1 0 0 -</code> は、それぞれSHA-1、フラグなし、反復回数0、saltなしを表す簡略例です。
-        これは形式を示すための例で、運用上の推奨設定ではありません。<a href="https://www.rfc-editor.org/rfc/rfc9276">RFC 9276</a>は、NSEC3を使う場合の反復回数を0とし、ゼロ長salt（<code>-</code>）を使わないよう推奨しています。
+        NSEC3レコードには、Type Bit Maps以外にハッシュアルゴリズム、フラグ、反復回数、saltもあります。ここでの例の <code>1 0 0 -</code> は、それぞれSHA-1、フラグなし、反復回数0、ゼロ長saltを表す簡略例です。
+        パラメーターの反復回数0とゼロ長saltは、<a href="https://www.rfc-editor.org/rfc/rfc9276#section-3.1">RFC 9276, Section 3.1</a>の推奨に沿っています（NSEC3を使う場合、反復回数0は必須です）。
     </p>
     <h3>Base32hexに変換してもハッシュ値の順序が保たれる理由</h3>
     <p>
